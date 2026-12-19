@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://young-ai-head.github.io/iskra/">
-    <img src="assets/cover.png" alt="ИСКРА — история одного касания. Играть в браузере" width="100%">
+    <img src="assets/cover-grigory.png" alt="ИСКРА — история одного касания. Играть в браузере" width="100%">
   </a>
 </div>
 
