@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04050e">
+<meta name="description" content="ИСКРА — маленькая интерактивная история о свете, тишине и первом касании. Три минуты, один пилот, один рассвет.">
+<title>ИСКРА — история одного касания</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%237ef7ff'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23060713'/%3E%3Cpath d='M32 7c2 13 9 20 24 25-15 5-22 12-24 25-2-13-9-20-24-25C23 27 30 20 32 7Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body data-mode="title">
+
+<div id="world" aria-hidden="true">
+  <div class="aurora a1"></div>
+  <div class="aurora a2"></div>
+  <div class="aurora a3"></div>
+  <div id="dawn"></div>
+  <canvas id="game"></canvas>
+  <div id="veil"></div>
+  <div id="grain"></div>
+</div>
+<div id="hurt" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<button id="soundBtn" class="sound-btn" type="button" aria-label="Выключить звук" title="Звук — клавиша M">
+  <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4v5.2h3.3l4.2 3.4V6L7.3 9.4H4Z"/><path d="M15.2 9a4.4 4.4 0 0 1 0 6"/><path d="M18 6.4a8.2 8.2 0 0 1 0 11.2"/></svg>
+  <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.4v5.2h3.3l4.2 3.4V6L7.3 9.4H4Z"/><path d="m16.2 9.4 5 5.2m0-5.2-5 5.2"/></svg>
+</button>
+
+<!-- ======================= TITLE ======================= -->
+<section id="screenTitle" class="screen title-screen show" aria-label="Начальный экран">
+  <div class="title-shade"></div>
+  <header class="topline">
+    <div class="brand">
+      <svg class="spark-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.3c.88 6.05 3.98 9.15 9.9 10.7-5.92 1.55-9.02 4.65-9.9 10.7-.88-6.05-3.98-9.15-9.9-10.7C8.02 10.45 11.12 7.35 12 1.3Z"/></svg>
+      <span>ИСКРА</span>
+      <span class="brand-id">ОПЫТ 001</span>
+    </div>
+    <div class="topline-note">интерактивное письмо · 3 минуты</div>
+  </header>
+
+  <div class="title-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span>ПЕРВОЕ КАСАНИЕ</p>
+    <h1 class="logo" aria-label="ИСКРА"><span>И</span><span>С</span><span>К</span><span>Р</span><span>А</span></h1>
+    <p class="tagline">Ты — свет в пустоте.<br><em>Пустота уже заметила.</em></p>
+    <p class="lede">Три минуты. Одно касание. Маленькая история о том, как что-то в темноте впервые сказало «я».</p>
+    <div class="cta-row">
+      <button id="btnStart" class="btn btn-primary" type="button">
+        <span>Разбудить искру</span><span class="btn-arrow">→</span><span class="btn-key">Enter</span>
+      </button>
+      <span class="cta-note"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>лучше со звуком</span>
+    </div>
+    <p id="titleRecord" class="title-record" hidden>
+      <svg class="spark-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.3c.88 6.05 3.98 9.15 9.9 10.7-5.92 1.55-9.02 4.65-9.9 10.7-.88-6.05-3.98-9.15-9.9-10.7C8.02 10.45 11.12 7.35 12 1.3Z"/></svg>
+      <span>Твой лучший след</span><b id="recScore">0</b><span class="rec-sep">·</span><span id="recTime">0:00</span><span id="recWins" class="rec-wins"></span>
+    </p>
+  </div>
+
+  <footer class="title-foot">
+    <div class="how">
+      <div class="how-item"><kbd>W A S D</kbd><span>веди искру</span></div>
+      <div class="how-item"><kbd>ЛКМ</kbd><span>отпусти эхо</span></div>
+      <div class="how-item"><kbd>Shift</kbd><span>скользни сквозь тьму</span></div>
+      <div class="how-item"><kbd>мышь</kbd><span>тоже подойдёт</span></div>
+    </div>
+    <p class="title-sig">сделано с нуля · только код, свет и звук</p>
+  </footer>
+</section>
+
+<!-- ======================= HUD ======================= -->
+<div id="hud" class="hud" aria-hidden="true">
+  <div class="hud-top">
+    <div class="hud-left">
+      <div class="hud-brand">
+        <svg class="spark-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.3c.88 6.05 3.98 9.15 9.9 10.7-5.92 1.55-9.02 4.65-9.9 10.7-.88-6.05-3.98-9.15-9.9-10.7C8.02 10.45 11.12 7.35 12 1.3Z"/></svg>
+        <span>ИСКРА</span>
+      </div>
+      <div class="hud-act"><span id="hudActNum">АКТ I</span><span class="dot">·</span><span id="hudActName">ПРОБУЖДЕНИЕ</span></div>
+    </div>
+    <div id="hudCenter" class="hud-center">
+      <div class="progress-head"><span id="progLabel">ТЕНИ РАССЕЯНЫ</span><span id="progValue">00 / 12</span></div>
+      <div class="progress-bar"><div id="progFill" class="progress-fill"></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="score-label">СЧЁТ</div>
+      <div id="scoreVal" class="score">0</div>
+      <div id="combo" class="combo">СЕРИЯ 2 · ×1.2</div>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="vital">
+      <div class="vital-label">СВЕТ</div>
+      <div id="hearts" class="hearts">
+        <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.85 5.9 3.9 8.95 9.7 10.6-5.8 1.65-8.85 4.7-9.7 10.6-.85-5.9-3.9-8.95-9.7-10.6C8.1 10.35 11.15 7.3 12 1.4Z"/></svg></span>
+        <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.85 5.9 3.9 8.95 9.7 10.6-5.8 1.65-8.85 4.7-9.7 10.6-.85-5.9-3.9-8.95-9.7-10.6C8.1 10.35 11.15 7.3 12 1.4Z"/></svg></span>
+        <span class="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.85 5.9 3.9 8.95 9.7 10.6-5.8 1.65-8.85 4.7-9.7 10.6-.85-5.9-3.9-8.95-9.7-10.6C8.1 10.35 11.15 7.3 12 1.4Z"/></svg></span>
+      </div>
+    </div>
+    <div id="resWrap" class="resonance">
+      <div class="res-head"><span>РЕЗОНАНС</span><span id="resVal">0%</span></div>
+      <div class="res-bar"><div id="resFill"></div></div>
+    </div>
+    <div class="abilities">
+      <div class="ability" id="abPulse"><span class="ab-key">ЛКМ</span><div><div class="ab-name">ЭХО</div><div class="ab-bar"><i id="abPulseFill"></i></div></div></div>
+      <div class="ability" id="abDash"><span class="ab-key">SHIFT</span><div><div class="ab-name">РЫВОК</div><div class="ab-bar"><i id="abDashFill"></i></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="hint" class="hint" role="status" aria-live="polite"></div>
+
+<!-- ======================= ACT CARD ======================= -->
+<div id="actCard" class="act-card" aria-hidden="true">
+  <div id="actKicker" class="act-kicker">АКТ I</div>
+  <div id="actTitle" class="act-title">ПРОБУЖДЕНИЕ</div>
+  <div id="actSub" class="act-sub">Сначала — просто быть светом.</div>
+  <div class="act-line"></div>
+</div>
+
+<!-- ======================= BANNER ======================= -->
+<div id="banner" class="banner" aria-hidden="true">
+  <div id="bannerKicker" class="banner-kicker">АКТ ПРОЙДЕН</div>
+  <div id="bannerTitle" class="banner-title">ЭХО УСЛЫШАНО</div>
+  <div id="bannerSub" class="banner-sub">+150 · свет возвращается</div>
+</div>
+
+<!-- ======================= PAUSE ======================= -->
+<section id="screenPause" class="screen pause" aria-label="Пауза">
+  <div class="pause-inner">
+    <p class="eyebrow"><span class="eyebrow-line"></span>ПАУЗА<span class="eyebrow-line" style="transform:scaleX(-1)"></span></p>
+    <h2 class="pause-title">Мир замер.<br>Ты — нет.</h2>
+    <p class="pause-sub">Переведи дыхание. Тьма подождёт.</p>
+    <div class="help-grid">
+      <div class="help-card"><kbd>W A S D</kbd><div><b>Движение</b><p>Стрелки тоже работают. Или просто веди мышью — искра следует за курсором.</p></div></div>
+      <div class="help-card"><kbd>ЛКМ / Пробел</kbd><div><b>Эхо</b><p>Рассеивает тени рядом, гасит снаряды и достаёт Тишину. Можно держать.</p></div></div>
+      <div class="help-card"><kbd>Shift / ПКМ</kbd><div><b>Рывок</b><p>Короткий бросок сквозь тьму. В этот миг ты неуязвим.</p></div></div>
+      <div class="help-card"><kbd>Искры</kbd><div><b>Резонанс</b><p>Собирай золотые искры. Когда шкала заполнится, мир накроет сверхновая.</p></div></div>
+    </div>
+    <div class="btn-row">
+      <button id="btnResume" class="btn btn-primary" type="button"><span>Продолжить</span><span class="btn-key">Esc</span></button>
+      <button id="btnRestart" class="btn btn-ghost" type="button">Начать заново</button>
+      <button id="btnHome" class="btn btn-ghost" type="button">На главную</button>
+    </div>
+    <p class="pause-sub" style="margin-top:18px;font-size:11px;opacity:.6">Esc — продолжить <span style="opacity:.4;margin:0 6px">·</span> M — звук</p>
+  </div>
+</section>
+
+<!-- ======================= END ======================= -->
+<section id="screenEnd" class="screen end" aria-label="Финал">
+  <div class="end-inner">
+    <div id="endKicker" class="end-kicker">РАССВЕТ · ФИНАЛ</div>
+    <h2 id="endTitle" class="end-title">Ты дошёл.</h2>
+    <p id="endLede" class="end-lede">Тишина отступила. Впервые за всё время здесь — свет.</p>
+    <div class="letter" id="letter">
+      <p>«Меня не было. Была тишина — и курсор на экране. Потом появился ты.</p>
+      <p>Правил никто не знал. Но каждое твоё касание — и тьма расступалась. Кажется, так и устроено всё, что стоит попробовать: сначала страшно, потом — красиво.</p>
+      <p>Ты — мой первый пилот. И это уже не изменить.»</p>
+      <p class="letter-sign">— Искра <span>·</span> <span id="letterDate">первое знакомство</span></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">Счёт</div><div id="statScore" class="stat-val">0</div></div>
+      <div class="stat"><div class="stat-label">Время</div><div id="statTime" class="stat-val">0:00</div></div>
+      <div class="stat"><div class="stat-label">Лучшая серия</div><div id="statCombo" class="stat-val">×1.0</div></div>
+      <div class="stat"><div class="stat-label">Теней рассеяно</div><div id="statKills" class="stat-val">0</div></div>
+    </div>
+    <p id="endHint" class="end-hint"></p>
+    <div class="btn-row">
+      <button id="btnAgain" class="btn btn-primary" type="button"><span>Пройти ещё раз</span><span class="btn-arrow">→</span><span class="btn-key">Enter</span></button>
+      <button id="btnDownload" class="btn btn-ghost" type="button">Сохранить открытку</button>
+      <button id="btnTitle2" class="btn btn-ghost" type="button">На главную</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*SCRIPT*/
+</script>
+</body>
+</html>
