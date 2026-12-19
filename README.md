@@ -10,10 +10,7 @@
 
 **Ты — свет в пустоте. Пустота уже заметила.**
 
-[![Играть](https://img.shields.io/badge/▶_ИГРАТЬ_В_БРАУЗЕРЕ-7ef7ff?style=for-the-badge&labelColor=070917)](https://young-ai-head.github.io/iskra/)
-[![Один файл](https://img.shields.io/badge/ОДИН_HTML--ФАЙЛ-0b1026?style=for-the-badge&labelColor=070917&logo=html5&logoColor=E34F26)](index.html)
-[![Без зависимостей](https://img.shields.io/badge/0_ЗАВИСИМОСТЕЙ-0b1026?style=for-the-badge&labelColor=070917)](src/)
-[![Лицензия MIT](https://img.shields.io/badge/ЛИЦЕНЗИЯ-MIT-ffd37a?style=for-the-badge&labelColor=070917)](LICENSE)
+[![Играть](https://img.shields.io/badge/▶_ИГРАТЬ-7ef7ff?style=for-the-badge&labelColor=070917)](https://young-ai-head.github.io/iskra/) [![Один файл](https://img.shields.io/badge/ОДИН_ФАЙЛ-0b1026?style=for-the-badge&labelColor=070917&logo=html5&logoColor=E34F26)](index.html) [![Без зависимостей](https://img.shields.io/badge/0_ЗАВИСИМОСТЕЙ-0b1026?style=for-the-badge&labelColor=070917)](src/) [![Лицензия MIT](https://img.shields.io/badge/MIT-ffd37a?style=for-the-badge&labelColor=070917)](LICENSE)
 
 </div>
 
@@ -114,8 +111,8 @@ python src/build.py
 
 ## 👤 Автор
 
-**[Юный глава ИИ России](https://github.com/young-ai-head)** — первый пилот этой искры.  
-Профиль: [github.com/young-ai-head](https://github.com/young-ai-head) · Личное ведомство света.
+**[Григорий Болдарев](https://github.com/young-ai-head)** — начинающий разработчик, школьник. Автор проекта «ИСКРА»: идея, код, графика, звук и релиз.  
+Профиль: [github.com/young-ai-head](https://github.com/young-ai-head) · Портфолио: [young-ai-head.github.io](https://young-ai-head.github.io/) · Открыт к стажировкам.
 
 > «Сначала страшно, потом — красиво.»
 
